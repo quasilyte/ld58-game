@@ -347,6 +347,12 @@ func (c *Controller) onUnitHover(u *unitNode) {
 			AlignLeft: true,
 			Color:     styles.ImportantTextColor.Color(),
 		}))
+	case dat.AttackAreaRow:
+		rows.AddChild(game.G.UI.NewText(gui.TextConfig{
+			Text:      fmt.Sprintf("Attacks also damage left and right tiles"),
+			AlignLeft: true,
+			Color:     styles.ImportantTextColor.Color(),
+		}))
 	}
 
 	if u.data.Slow > 0 {
@@ -501,9 +507,15 @@ func (c *Controller) executeAttackRequest(attacker, defender *unitNode) {
 
 	c.attackUnit(attacker, defender)
 
-	switch attacker.data.Stats.AttackArea {
-	case dat.AttackAreaAround:
-		for _, offset := range offsets4 {
+	{
+		var offsets []pathing.GridCoord
+		switch attacker.data.Stats.AttackArea {
+		case dat.AttackAreaRow:
+			offsets = offsetsLeftRight
+		case dat.AttackAreaAround:
+			offsets = offsets4
+		}
+		for _, offset := range offsets {
 			pos := defender.data.Pos.Add(offset)
 			if pos.X < 0 || pos.Y < 0 {
 				continue

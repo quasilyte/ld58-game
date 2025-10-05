@@ -121,5 +121,6 @@ type AttackArea int
 const (
 	AttackAreaSingle AttackArea = iota
 	AttackAreaPlus
+	AttackAreaRow
 	AttackAreaAround
 )

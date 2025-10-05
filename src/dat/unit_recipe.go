@@ -129,7 +129,7 @@ var UnitArchetypeList = []*UnitArchetype{
 			BaseSpeed:    4,
 			WaitRecovery: 3,
 
-			Attack:         7,
+			Attack:         5,
 			AttackRange:    1,
 			Archer:         false,
 			AttackRecovery: 6,
@@ -152,14 +152,14 @@ var UnitArchetypeList = []*UnitArchetype{
 		DieSound:        assets.AudioDieAwawa,
 
 		Stats: UnitStatsContainer{
-			MaxHP:   10,
+			MaxHP:   11,
 			RegenHP: 0,
 
 			BaseSpeed:    6,
 			WaitRecovery: 4,
 
 			Attack:         6,
-			AttackRange:    4,
+			AttackRange:    3,
 			Archer:         true,
 			AttackRecovery: 3,
 			AttackCost:     5,
@@ -190,8 +190,8 @@ var UnitArchetypeList = []*UnitArchetype{
 			Attack:         6,
 			AttackRange:    1,
 			Archer:         false,
-			AttackRecovery: 3,
-			AttackCost:     2,
+			AttackRecovery: 4,
+			AttackCost:     3,
 			ApplySlow:      0,
 			AttackArea:     AttackAreaSingle,
 		},
@@ -214,13 +214,13 @@ var UnitArchetypeList = []*UnitArchetype{
 			RegenHP:   0,
 
 			BaseSpeed:    4,
-			WaitRecovery: 3,
+			WaitRecovery: 4,
 
-			Attack:         6,
+			Attack:         7,
 			AttackRange:    1,
 			Archer:         false,
-			AttackRecovery: 3,
-			AttackCost:     2,
+			AttackRecovery: 4,
+			AttackCost:     3,
 			ApplySlow:      0,
 			AttackArea:     AttackAreaSingle,
 		},
@@ -238,13 +238,13 @@ var UnitArchetypeList = []*UnitArchetype{
 		DieSound:        assets.AudioDieGaah,
 
 		Stats: UnitStatsContainer{
-			MaxHP:   9,
+			MaxHP:   15,
 			RegenHP: 0,
 
 			BaseSpeed:    3,
 			WaitRecovery: 3,
 
-			Attack:         6,
+			Attack:         7,
 			AttackRange:    1,
 			Archer:         false,
 			AttackRecovery: 5,
@@ -266,13 +266,13 @@ var UnitArchetypeList = []*UnitArchetype{
 		DieSound:        assets.AudioDieMonster,
 
 		Stats: UnitStatsContainer{
-			MaxHP:   10,
+			MaxHP:   14,
 			RegenHP: 0,
 
 			BaseSpeed:    5,
 			WaitRecovery: 3,
 
-			Attack:         7,
+			Attack:         9,
 			AttackRange:    1,
 			Archer:         false,
 			AttackRecovery: 5,
@@ -295,13 +295,13 @@ var UnitArchetypeList = []*UnitArchetype{
 
 		Stats: UnitStatsContainer{
 			MaxHP:     15,
-			AirResist: 1,
+			AirResist: 2,
 			RegenHP:   0,
 
 			BaseSpeed:    4,
 			WaitRecovery: 3,
 
-			Attack:         5,
+			Attack:         6,
 			AttackRange:    1,
 			Archer:         false,
 			AttackRecovery: 5,
@@ -330,7 +330,7 @@ var UnitArchetypeList = []*UnitArchetype{
 			BaseSpeed:    5,
 			WaitRecovery: 3,
 
-			Attack:         7,
+			Attack:         13,
 			AttackRange:    4,
 			Archer:         true,
 			AttackRecovery: 5,
@@ -352,7 +352,7 @@ var UnitArchetypeList = []*UnitArchetype{
 		DieSound:        assets.AudioDieGaah,
 
 		Stats: UnitStatsContainer{
-			MaxHP:   10,
+			MaxHP:   20,
 			RegenHP: 0,
 
 			BaseSpeed:    3,
@@ -380,18 +380,18 @@ var UnitArchetypeList = []*UnitArchetype{
 		DieSound:        assets.AudioDieMonster,
 
 		Stats: UnitStatsContainer{
-			MaxHP:   7,
+			MaxHP:   9,
 			Armor:   3,
 			RegenHP: 0,
 
 			BaseSpeed:    6,
 			WaitRecovery: 3,
 
-			Attack:         4,
+			Attack:         3,
 			AttackRange:    1,
 			Archer:         false,
 			AttackRecovery: 4,
-			AttackCost:     2,
+			AttackCost:     3,
 			ApplySlow:      0,
 			AttackArea:     AttackAreaSingle,
 		},
@@ -418,7 +418,7 @@ var UnitArchetypeList = []*UnitArchetype{
 			Attack:         6,
 			AttackRange:    1,
 			Archer:         false,
-			AttackRecovery: 5,
+			AttackRecovery: 6,
 			AttackCost:     1,
 			ApplySlow:      1,
 			AttackArea:     AttackAreaSingle,
@@ -437,11 +437,11 @@ var UnitArchetypeList = []*UnitArchetype{
 		DieSound:        assets.AudioDieNormal,
 
 		Stats: UnitStatsContainer{
-			MaxHP:   9,
+			MaxHP:   10,
 			RegenHP: 0,
 
 			BaseSpeed:    6,
-			WaitRecovery: 3,
+			WaitRecovery: 2,
 
 			Attack:         3,
 			AttackRange:    1,
@@ -475,7 +475,7 @@ var UnitArchetypeList = []*UnitArchetype{
 			Attack:         5,
 			AttackRange:    8,
 			Archer:         true,
-			AttackRecovery: 4,
+			AttackRecovery: 2,
 			AttackCost:     4,
 			ApplySlow:      0,
 			AttackArea:     AttackAreaSingle,
@@ -495,14 +495,15 @@ var UnitArchetypeList = []*UnitArchetype{
 		DieSound:        assets.AudioDieGaah,
 
 		Stats: UnitStatsContainer{
-			MaxHP:   10,
-			RegenHP: 0,
+			MaxHP:      12,
+			RegenHP:    0,
+			FireResist: 1,
 
 			BaseSpeed:    5,
 			WaitRecovery: 3,
 
-			Attack:         5,
-			AttackRange:    5,
+			Attack:         6,
+			AttackRange:    6,
 			Archer:         true,
 			AttackRecovery: 4,
 			AttackCost:     3,
@@ -524,7 +525,7 @@ var UnitArchetypeList = []*UnitArchetype{
 		DieSound:        assets.AudioDieNormal,
 
 		Stats: UnitStatsContainer{
-			MaxHP:   16,
+			MaxHP:   17,
 			RegenHP: 0,
 
 			BaseSpeed:    3,
@@ -562,8 +563,8 @@ var UnitArchetypeList = []*UnitArchetype{
 			Attack:         2,
 			AttackRange:    2,
 			Archer:         false,
-			AttackRecovery: 3,
-			AttackCost:     3,
+			AttackRecovery: 2,
+			AttackCost:     1,
 			ApplySlow:      0,
 			AttackArea:     AttackAreaSingle,
 		},
@@ -582,7 +583,8 @@ var UnitArchetypeList = []*UnitArchetype{
 		DieSound:        assets.AudioDieNormal,
 
 		Stats: UnitStatsContainer{
-			MaxHP:   18,
+			MaxHP:   20,
+			Armor:   1,
 			RegenHP: 1,
 
 			BaseSpeed:    3,
@@ -611,8 +613,9 @@ var UnitArchetypeList = []*UnitArchetype{
 		DieSound:        assets.AudioDieMonster,
 
 		Stats: UnitStatsContainer{
-			MaxHP:   13,
-			RegenHP: 0,
+			MaxHP:     15,
+			AirResist: 1,
+			RegenHP:   -1,
 
 			BaseSpeed:    5,
 			WaitRecovery: 3,
@@ -645,15 +648,15 @@ var UnitArchetypeList = []*UnitArchetype{
 			Armor:   2,
 
 			BaseSpeed:    5,
-			WaitRecovery: 5,
+			WaitRecovery: 6,
 
-			Attack:         6,
+			Attack:         7,
 			AttackRange:    3,
 			Archer:         true,
 			AttackRecovery: 3,
 			ApplySlow:      0,
-			AttackCost:     4,
-			AttackArea:     AttackAreaSingle,
+			AttackCost:     3,
+			AttackArea:     AttackAreaRow,
 		},
 	},
 
@@ -671,10 +674,10 @@ var UnitArchetypeList = []*UnitArchetype{
 
 		Stats: UnitStatsContainer{
 			MaxHP:   21,
-			RegenHP: 3,
+			RegenHP: 5,
 
 			BaseSpeed:    3,
-			WaitRecovery: 3,
+			WaitRecovery: 4,
 
 			Attack:         9,
 			AttackRange:    1,

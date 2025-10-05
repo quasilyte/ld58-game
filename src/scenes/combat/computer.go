@@ -40,6 +40,11 @@ var (
 	offsetsDist5 = makeOffsets(5)
 )
 
+var offsetsLeftRight = []pathing.GridCoord{
+	{X: 1, Y: 0},
+	{X: -1, Y: 0},
+}
+
 var offsets4 = []pathing.GridCoord{
 	{X: 1, Y: 0},
 	{X: 0, Y: 1},
