@@ -461,6 +461,9 @@ func (c *RosterController) fillInventory() {
 			MinHeight: 32,
 			Tooltip:   c.ingredientTooltip(ing),
 			OnClick: func() {
+				if len(c.slot.Ingredients) >= 6 {
+					return
+				}
 				gslices.DeleteAt(&game.G.Session.Campaign.Inventory.Ingredients, i)
 				c.slot.Ingredients = append(c.slot.Ingredients, ing)
 				c.updateGrids()
