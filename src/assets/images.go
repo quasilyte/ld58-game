@@ -17,6 +17,11 @@ func registerImageResources(loader *resource.Loader) {
 
 		ImageShaderMask: {Path: "image/noise.png"},
 
+		ImageProjectileArrow:     {Path: "image/arrow.png"},
+		ImageProjectileFireball:  {Path: "image/fireball.png"},
+		ImageProjectileMagicball: {Path: "image/magicball.png"},
+		ImageProjectileDarkball:  {Path: "image/darkball.png"},
+
 		ImageActionWait:  {Path: "image/action_wait.png"},
 		ImageWaitCounter: {Path: "image/wait_counter.png"},
 
@@ -33,6 +38,7 @@ func registerImageResources(loader *resource.Loader) {
 		ImageIngSkull:          {Path: "image/ingredient/skull.png"},
 		ImageIngCursedBone:     {Path: "image/ingredient/cursed_bone.png"},
 		ImageIngVampireFang:    {Path: "image/ingredient/vampire_fang.png"},
+		ImageIngLichPhylactery: {Path: "image/ingredient/lich_phylactery.png"},
 		ImageIngCandle:         {Path: "image/ingredient/candle.png"},
 		ImageIngNeclaceOfFaith: {Path: "image/ingredient/necklace_of_faith.png"},
 		ImageIngHolyDagger:     {Path: "image/ingredient/holy_dagger.png"},
@@ -45,7 +51,9 @@ func registerImageResources(loader *resource.Loader) {
 		ImageIngIcicle:         {Path: "image/ingredient/icicle.png"},
 		ImageIngAzurite:        {Path: "image/ingredient/azurite.png"},
 		ImageIngWinterEssence:  {Path: "image/ingredient/winter_essence.png"},
+		ImageIngSeaCharm:       {Path: "image/ingredient/sea_charm.png"},
 		ImageIngArcaneDust:     {Path: "image/ingredient/arcane_dust.png"},
+		ImageIngSoulRune:       {Path: "image/ingredient/soulrune.png"},
 
 		ImageUnitIceStalker:      {Path: "image/unit/ice_stalker.png"},
 		ImageUnitLightSlime:      {Path: "image/unit/light_slime.png"},
@@ -66,6 +74,7 @@ func registerImageResources(loader *resource.Loader) {
 		ImageUnitSorceress:       {Path: "image/unit/sorceress.png"},
 		ImageUnitBishop:          {Path: "image/unit/bishop.png"},
 		ImageUnitReaper:          {Path: "image/unit/reaper.png"},
+		ImageUnitLich:            {Path: "image/unit/lich.png"},
 	}
 
 	for id, info := range resources {
@@ -98,11 +107,16 @@ const (
 	ImageTileTree
 	ImageTileMountain
 
+	ImageProjectileArrow
+	ImageProjectileFireball
+	ImageProjectileMagicball
+	ImageProjectileDarkball
+
 	ImageEmpty
-	ImageIngArcaneDust
 	ImageIngSkull
 	ImageIngCursedBone
 	ImageIngVampireFang
+	ImageIngLichPhylactery
 	ImageIngCandle
 	ImageIngNeclaceOfFaith
 	ImageIngHolyDagger
@@ -115,6 +129,9 @@ const (
 	ImageIngIcicle
 	ImageIngAzurite
 	ImageIngWinterEssence
+	ImageIngSeaCharm
+	ImageIngArcaneDust
+	ImageIngSoulRune
 
 	ImageUnitIceStalker
 	ImageUnitLightSlime
@@ -135,4 +152,5 @@ const (
 	ImageUnitSorceress
 	ImageUnitBishop
 	ImageUnitReaper
+	ImageUnitLich
 )

@@ -189,6 +189,7 @@ var MissionList = []*Mission{
 			"The enemies will come in waves!",
 		}, "\n"),
 		PostHook: func(c *Campaign) {
+			c.Inventory.PushIngredient(GetIngredient("Arcane Dust"))
 		},
 		Combat: &CombatTemplate{
 			RewardLevel: 3,
@@ -207,6 +208,42 @@ var MissionList = []*Mission{
 				". . . . . . . . . . F . .",
 				". . . . . . . M . F F . .",
 				"F . . . . M F F F F F . .",
+			}),
+		},
+	},
+
+	{
+		IntermissionTitle: "Arcane",
+		IntermissionText: strings.Join([]string{
+			"I will gift you an Arcane ingredient.",
+			"With those, you can repeat the ritual chains.",
+			"",
+			"Put an Arcane ingredient between the two recipes.",
+		}, "\n"),
+		PostHook: func(c *Campaign) {
+		},
+		Combat: &CombatTemplate{
+			RewardLevel: 1,
+			Enemies: []string{
+				"Goburin",
+				"Goburin",
+				"Goburin",
+				"Goburin",
+			},
+			Spawnable: map[int][]string{
+				8:  {"Goburin"},
+				12: {"Goburin"},
+				14: {"Goburin"},
+				20: {"Troll", "Troll"},
+			},
+			Map: parseMap([]string{
+				"M . . . M . . . . . M",
+				". . . . . . M . . . .",
+				". . M M M . M M M . .",
+				". . . . M . . . M . .",
+				". . . . M . . . . . .",
+				". . M M M . M M . . .",
+				". . . . . . M . . M .",
 			}),
 		},
 	},

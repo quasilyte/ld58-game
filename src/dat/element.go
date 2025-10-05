@@ -133,6 +133,16 @@ var IngredientList = []*Ingredient{
 			MakeBonus("Fire resist", 1),
 		},
 	},
+	{
+		Name:    "Sea Charm",
+		Level:   4,
+		Icon:    assets.ImageIngSeaCharm,
+		Element: MagicElementWater,
+		BaseBonuses: []Bonus{
+			MakeBonus("Slow", 2),
+			MakeBonus("Wait recovery increase", 1),
+		},
+	},
 
 	{
 		Name:    "Greenberry",
@@ -193,6 +203,15 @@ var IngredientList = []*Ingredient{
 			MakeBonus("HP regen decrease", 1),
 		},
 	},
+	{
+		Name:    "Lich Phylactery",
+		Level:   4,
+		Icon:    assets.ImageIngLichPhylactery,
+		Element: MagicElementDeath,
+		BaseBonuses: []Bonus{
+			MakeBonus("Death dominance", 1),
+		},
+	},
 
 	{
 		Name:    "Candle",
@@ -224,12 +243,21 @@ var IngredientList = []*Ingredient{
 
 	{
 		Name:    "Arcane Dust",
-		Level:   3,
+		Level:   4,
 		Icon:    assets.ImageIngArcaneDust,
 		Element: MagicElementArcane,
 		BaseBonuses: []Bonus{
 			MakeBonus("HP regen increase", 1),
 			MakeBonus("Range decrease", 1),
+		},
+	},
+	{
+		Name:    "Soul Rune",
+		Level:   5,
+		Icon:    assets.ImageIngArcaneDust,
+		Element: MagicElementArcane,
+		BaseBonuses: []Bonus{
+			MakeBonus("Wait recovery decrease", 1),
 		},
 	},
 }

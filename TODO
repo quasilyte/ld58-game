@@ -1,14 +1,8 @@
 todo game:
 
-- archers
-  - projectiles
-+ simple computer ai
-  + archers should keep distance
-  - archers may kite
-  - random spread
-  - support ally
 - unit rebalance
 - difficulties
+- more missions
 
 todo template:
 

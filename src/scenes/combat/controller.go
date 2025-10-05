@@ -51,6 +51,8 @@ type Controller struct {
 	debug      bool
 	debugRects [][]*graphics.Rect
 
+	waitingProjectile bool
+
 	movingUnit             *unitNode
 	movementProgressScaler float64
 	movementSteps          pathing.GridPath
@@ -243,6 +245,10 @@ func (c *Controller) onUnitHover(u *unitNode) {
 		Text:      fmt.Sprintf("Movement: %d/%d (need %d for attack)", u.data.MovesLeft, u.data.Stats.BaseSpeed, u.data.Stats.AttackCost),
 		AlignLeft: true,
 	}))
+	rows.AddChild(game.G.UI.NewText(gui.TextConfig{
+		Text:      fmt.Sprintf("Wait: %d rounds", u.data.Stats.WaitRecovery),
+		AlignLeft: true,
+	}))
 	if u.data.Stats.AttackRange == 1 {
 		rows.AddChild(game.G.UI.NewText(gui.TextConfig{
 			Text:      fmt.Sprintf("Attack: %s %d (melee)", strings.Repeat("○", u.data.Stats.AttackRecovery), u.data.Stats.Attack),
@@ -277,6 +283,13 @@ func (c *Controller) onUnitHover(u *unitNode) {
 		}
 		return styles.RedTextColor
 	}
+	if u.data.Stats.Armor != 0 {
+		rows.AddChild(game.G.UI.NewText(gui.TextConfig{
+			Text:      fmt.Sprintf("%d global damage reduction", u.data.Stats.Armor),
+			AlignLeft: true,
+			Color:     pickColor(u.data.Stats.FireResist).Color(),
+		}))
+	}
 	if u.data.Stats.FireResist != 0 {
 		rows.AddChild(game.G.UI.NewText(gui.TextConfig{
 			Text:      fmt.Sprintf("%+d armor against Fire", u.data.Stats.FireResist),
@@ -293,7 +306,7 @@ func (c *Controller) onUnitHover(u *unitNode) {
 	}
 	if u.data.Stats.WaterResist != 0 {
 		rows.AddChild(game.G.UI.NewText(gui.TextConfig{
-			Text:      fmt.Sprintf("%+d armor against FWaterire", u.data.Stats.WaterResist),
+			Text:      fmt.Sprintf("%+d armor against Water", u.data.Stats.WaterResist),
 			AlignLeft: true,
 			Color:     pickColor(u.data.Stats.WaterResist).Color(),
 		}))
@@ -457,7 +470,35 @@ func (c *Controller) attackUnit(attacker, defender *unitNode) {
 	c.dealDamage(defender, gmath.Iround(damage))
 }
 
-func (c *Controller) onUnitAttackRequest(attacker, defender *unitNode) {
+func (c *Controller) onUnitRangedAttackRequest(attacker, defender *unitNode) {
+	c.waitingProjectile = true
+	c.world.busy = true
+
+	m := attacker.pos.DistanceTo(defender.pos) / 1000.0
+
+	img := attacker.data.Archetype.ProjectileImage
+	if img == 0 {
+		img = assets.ImageProjectileArrow
+	}
+
+	arrow := newArrowNode(arrowNodeConfig{
+		flightTime: 2.8 * m,
+		arcPower:   game.G.Rand.FloatRange(200, 300) * (8 * m),
+		fireFrom:   attacker.pos.Add(game.G.Rand.Offset(-6, 6)),
+		fireTo:     defender.pos.Add(game.G.Rand.Offset(-8, 8)),
+		image:      game.G.Loader.LoadImage(img).Data,
+	})
+	arrow.EventDone.Connect(nil, func(arg gsignal.Void) {
+		c.waitingProjectile = false
+		c.world.busy = false
+
+		c.executeAttackRequest(attacker, defender)
+	})
+	c.scene.AddObject(arrow)
+}
+
+func (c *Controller) executeAttackRequest(attacker, defender *unitNode) {
+
 	c.attackUnit(attacker, defender)
 
 	switch attacker.data.Stats.AttackArea {
@@ -489,8 +530,21 @@ func (c *Controller) onUnitAttackRequest(attacker, defender *unitNode) {
 	attacker.data.Wait = attacker.data.Stats.AttackRecovery
 	attacker.data.PrevAttackTargetID = defender.data.ID
 	c.world.nextTurn()
+}
 
+func (c *Controller) onUnitAttackRequest(attacker, defender *unitNode) {
 	game.G.PlaySound(attacker.data.Archetype.AttackSound)
+
+	if attacker.data.Stats.Archer {
+		dist := attacker.data.Pos.Dist(defender.data.Pos)
+		if dist > 1 {
+			// It's a ranged attack.
+			c.onUnitRangedAttackRequest(attacker, defender)
+			return
+		}
+	}
+
+	c.executeAttackRequest(attacker, defender)
 }
 
 func (c *Controller) onUnitDied(u *unitNode) {
@@ -899,6 +953,10 @@ func (c *Controller) Update(delta float64) {
 				rect.SetVisibility(c.world.data[row][col].unit != nil)
 			}
 		}
+	}
+
+	if c.waitingProjectile {
+		return
 	}
 
 	if c.transition {

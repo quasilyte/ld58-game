@@ -46,7 +46,7 @@ func (c *rewardController) Init(ctx gscene.InitContext) {
 
 	ingPicker := gmath.NewRandPicker[*dat.Ingredient](&game.G.Rand)
 	for _, ing := range dat.IngredientList {
-		chance := 1.0 - (float64(ing.Level-1) * 0.125)
+		chance := 1.0 - (float64(ing.Level-1) * 0.15)
 		ingPicker.AddOption(ing, chance)
 	}
 

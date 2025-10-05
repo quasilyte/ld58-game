@@ -270,6 +270,10 @@ func (c *RosterController) updateUnitPreview() {
 		Text:      fmt.Sprintf("Speed: %d %s", c.stats.BaseSpeed, strings.Repeat("🗡", c.stats.AttackCost)),
 		AlignLeft: true,
 	}))
+	c.unitStatRows.AddChild(game.G.UI.NewText(gui.TextConfig{
+		Text:      fmt.Sprintf("Wait: %d rounds", c.stats.WaitRecovery),
+		AlignLeft: true,
+	}))
 	if c.stats.AttackRange == 1 {
 		c.unitStatRows.AddChild(game.G.UI.NewText(gui.TextConfig{
 			Text:      fmt.Sprintf("Attack: %s %d (melee)", strings.Repeat("○", c.stats.AttackRecovery), c.stats.Attack),
@@ -309,6 +313,13 @@ func (c *RosterController) updateUnitPreview() {
 			Text:      fmt.Sprintf("%+d armor against Air", c.stats.AirResist),
 			AlignLeft: true,
 			Color:     pickColor(c.stats.AirResist).Color(),
+		}))
+	}
+	if c.stats.Armor != 0 {
+		c.unitStatRows.AddChild(game.G.UI.NewText(gui.TextConfig{
+			Text:      fmt.Sprintf("%d global damage reduction", c.stats.Armor),
+			AlignLeft: true,
+			Color:     styles.ImportantTextColor.Color(),
 		}))
 	}
 	if c.stats.FireResist != 0 {
@@ -382,10 +393,13 @@ func (c *RosterController) setPreviewImage(id resource.ImageID) {
 
 func (c *RosterController) updateGrids() {
 	gslices.SortFunc(game.G.Session.Campaign.Inventory.Ingredients, func(x, y *dat.Ingredient) bool {
-		if x.Element == y.Element {
-			return x.Name > y.Name
+		if x.Element != y.Element {
+			return x.Element < y.Element
 		}
-		return x.Element > y.Element
+		if x.Level != y.Level {
+			return x.Level < y.Level
+		}
+		return x.Name > y.Name
 	})
 	c.fillIngredientQueue()
 	c.fillInventory()

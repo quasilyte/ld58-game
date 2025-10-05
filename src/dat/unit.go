@@ -32,7 +32,12 @@ func (slot *UnitSlot) CalcStats() *UnitStatsContainer {
 	*stats = slot.Archetype.Stats
 
 	for _, ing := range slot.Ingredients {
-		for order := 0; order < 3; order++ {
+		if ing.Element == MagicElementDeath {
+			stats.NumDeath++
+		}
+	}
+	for _, ing := range slot.Ingredients {
+		for order := 0; order <= 3; order++ {
 			for _, bonus := range ing.BaseBonuses {
 				if bonus.Template.ApplyOrder != order {
 					continue
@@ -46,6 +51,7 @@ func (slot *UnitSlot) CalcStats() *UnitStatsContainer {
 	stats.AttackRange = gmath.ClampMin(stats.AttackRange, 1)
 	stats.AttackCost = gmath.ClampMin(stats.AttackCost, 1)
 	stats.BaseSpeed = gmath.ClampMin(stats.BaseSpeed, 0)
+	stats.WaitRecovery = gmath.ClampMin(stats.WaitRecovery, 1)
 
 	return stats
 }
@@ -90,13 +96,16 @@ type UnitStatsContainer struct {
 	WaterResist int
 	Armor       int
 
+	NumDeath int
+
 	Lifesteal float64
 
-	BaseSpeed  int
-	Forester   bool
-	Mountainer bool
-	Flying     bool
-	Archer     bool
+	BaseSpeed    int
+	WaitRecovery int
+	Forester     bool
+	Mountainer   bool
+	Flying       bool
+	Archer       bool
 
 	HolyAttack     int
 	Attack         int

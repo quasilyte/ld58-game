@@ -69,9 +69,9 @@ func registerAudioResources(loader *resource.Loader) {
 		AudioBowAttack2: {Path: "audio/sfx/bow_shot2.wav", Volume: -0.1, Group: SoundGroupEffect},
 		AudioBowAttack3: {Path: "audio/sfx/bow_shot3.wav", Volume: -0.1, Group: SoundGroupEffect},
 
-		AudioMagicAttack:  {Path: "audio/sfx/magic_shot.wav", Volume: -0.2, Group: SoundGroupEffect},
-		AudioMagicAttack2: {Path: "audio/sfx/magic_shot2.wav", Volume: -0.2, Group: SoundGroupEffect},
-		AudioMagicAttack3: {Path: "audio/sfx/magic_shot3.wav", Volume: -0.2, Group: SoundGroupEffect},
+		AudioMagicAttack:  {Path: "audio/sfx/magic_shot.wav", Volume: -0.9, Group: SoundGroupEffect},
+		AudioMagicAttack2: {Path: "audio/sfx/magic_shot2.wav", Volume: -0.9, Group: SoundGroupEffect},
+		AudioMagicAttack3: {Path: "audio/sfx/magic_shot3.wav", Volume: -0.9, Group: SoundGroupEffect},
 
 		AudioBluntAttack:  {Path: "audio/sfx/blunt_attack.wav", Volume: -0.1, Group: SoundGroupEffect},
 		AudioBluntAttack2: {Path: "audio/sfx/blunt_attack2.wav", Volume: -0.1, Group: SoundGroupEffect},

@@ -42,6 +42,17 @@ var BonusList = []*BonusTemplate{
 	},
 
 	{
+		Name: "Death dominance",
+		Description: strings.Join([]string{
+			"Every Death ingredient increases damage by [b]%.0f[/b]",
+		}, "\n"),
+		ApplyOrder: 3,
+		Apply: func(stats *UnitStatsContainer, v float64) {
+			stats.Attack += stats.NumDeath
+		},
+	},
+
+	{
 		Name: "Attack recovery decrease",
 		Description: strings.Join([]string{
 			"[b]Attack recovery ○[/b] is decreased by [b]%.0f[/b]",
@@ -49,6 +60,28 @@ var BonusList = []*BonusTemplate{
 		ApplyOrder: 0,
 		Apply: func(stats *UnitStatsContainer, v float64) {
 			stats.AttackRecovery -= int(v)
+		},
+	},
+
+	{
+		Name: "Wait recovery decrease",
+		Description: strings.Join([]string{
+			"[b]Wait recovery[/b] is decreased by [b]%.0f[/b]",
+		}, "\n"),
+		ApplyOrder: 0,
+		Apply: func(stats *UnitStatsContainer, v float64) {
+			stats.WaitRecovery -= int(v)
+		},
+	},
+
+	{
+		Name: "Wait recovery increase",
+		Description: strings.Join([]string{
+			"[b]Wait recovery[/b] is [r]increased[/r] by [b]%.0f[/b]",
+		}, "\n"),
+		ApplyOrder: 0,
+		Apply: func(stats *UnitStatsContainer, v float64) {
+			stats.WaitRecovery += int(v)
 		},
 	},
 

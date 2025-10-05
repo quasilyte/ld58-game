@@ -41,10 +41,11 @@ type UnitArchetype struct {
 	Grade    int
 	Recipe   *UnitRecipe
 
-	Image       resource.ImageID
-	AttackSound resource.AudioID
-	AckSound    resource.AudioID
-	DieSound    resource.AudioID
+	Image           resource.ImageID
+	ProjectileImage resource.ImageID
+	AttackSound     resource.AudioID
+	AckSound        resource.AudioID
+	DieSound        resource.AudioID
 
 	Stats UnitStatsContainer
 }
@@ -115,16 +116,18 @@ var UnitArchetypeList = []*UnitArchetype{
 		Grade:  1,
 		Recipe: makeSimpleRecipe("F"),
 
-		Image:       assets.ImageUnitFireSpirit,
-		AttackSound: assets.AudioMagicAttack,
-		AckSound:    assets.AudioAckSpirit,
-		DieSound:    assets.AudioDieAwawa,
+		Image:           assets.ImageUnitFireSpirit,
+		ProjectileImage: assets.ImageProjectileFireball,
+		AttackSound:     assets.AudioMagicAttack,
+		AckSound:        assets.AudioAckSpirit,
+		DieSound:        assets.AudioDieAwawa,
 
 		Stats: UnitStatsContainer{
 			MaxHP:   8,
 			RegenHP: 0,
 
-			BaseSpeed: 4,
+			BaseSpeed:    4,
+			WaitRecovery: 3,
 
 			Attack:         7,
 			AttackRange:    1,
@@ -142,16 +145,18 @@ var UnitArchetypeList = []*UnitArchetype{
 		Grade:  3,
 		Recipe: makeSimpleRecipe("FFA"),
 
-		Image:       assets.ImageUnitFlamethrower,
-		AttackSound: assets.AudioMagicAttack,
-		AckSound:    assets.AudioAckEvil,
-		DieSound:    assets.AudioDieAwawa,
+		Image:           assets.ImageUnitFlamethrower,
+		ProjectileImage: assets.ImageProjectileFireball,
+		AttackSound:     assets.AudioMagicAttack,
+		AckSound:        assets.AudioAckEvil,
+		DieSound:        assets.AudioDieAwawa,
 
 		Stats: UnitStatsContainer{
 			MaxHP:   10,
 			RegenHP: 0,
 
-			BaseSpeed: 6,
+			BaseSpeed:    6,
+			WaitRecovery: 4,
 
 			Attack:         6,
 			AttackRange:    4,
@@ -168,17 +173,19 @@ var UnitArchetypeList = []*UnitArchetype{
 		Grade:  2,
 		Recipe: makeSimpleRecipe("AA"),
 
-		Image:       assets.ImageUnitEldenwisp,
-		AttackSound: assets.AudioBluntAttack,
-		AckSound:    assets.AudioAckSpirit,
-		DieSound:    assets.AudioDieAwawa,
+		Image:           assets.ImageUnitEldenwisp,
+		ProjectileImage: assets.ImageProjectileMagicball,
+		AttackSound:     assets.AudioBluntAttack,
+		AckSound:        assets.AudioAckSpirit,
+		DieSound:        assets.AudioDieAwawa,
 
 		Stats: UnitStatsContainer{
 			MaxHP:   17,
 			RegenHP: 0,
 
-			BaseSpeed: 4,
-			Flying:    true,
+			BaseSpeed:    4,
+			WaitRecovery: 3,
+			Flying:       true,
 
 			Attack:         6,
 			AttackRange:    1,
@@ -195,17 +202,19 @@ var UnitArchetypeList = []*UnitArchetype{
 		Grade:  1,
 		Recipe: makeSimpleRecipe("A"),
 
-		Image:       assets.ImageUnitWisp,
-		AttackSound: assets.AudioBluntAttack,
-		AckSound:    assets.AudioAckSpirit,
-		DieSound:    assets.AudioDieAwawa,
+		Image:           assets.ImageUnitWisp,
+		ProjectileImage: assets.ImageProjectileMagicball,
+		AttackSound:     assets.AudioBluntAttack,
+		AckSound:        assets.AudioAckSpirit,
+		DieSound:        assets.AudioDieAwawa,
 
 		Stats: UnitStatsContainer{
 			MaxHP:     10,
 			AirResist: 1,
 			RegenHP:   0,
 
-			BaseSpeed: 4,
+			BaseSpeed:    4,
+			WaitRecovery: 3,
 
 			Attack:         6,
 			AttackRange:    1,
@@ -222,16 +231,18 @@ var UnitArchetypeList = []*UnitArchetype{
 		Grade:  1,
 		Recipe: makeSimpleRecipe("D"),
 
-		Image:       assets.ImageUnitDarkSlime,
-		AttackSound: assets.AudioBluntAttack,
-		AckSound:    assets.AudioAckSpirit,
-		DieSound:    assets.AudioDieGaah,
+		Image:           assets.ImageUnitDarkSlime,
+		ProjectileImage: assets.ImageProjectileDarkball,
+		AttackSound:     assets.AudioBluntAttack,
+		AckSound:        assets.AudioAckSpirit,
+		DieSound:        assets.AudioDieGaah,
 
 		Stats: UnitStatsContainer{
 			MaxHP:   9,
 			RegenHP: 0,
 
-			BaseSpeed: 3,
+			BaseSpeed:    3,
+			WaitRecovery: 3,
 
 			Attack:         6,
 			AttackRange:    1,
@@ -248,16 +259,18 @@ var UnitArchetypeList = []*UnitArchetype{
 		Grade:  2,
 		Recipe: makeSimpleRecipe("DL"),
 
-		Image:       assets.ImageUnitDarkElfFighter,
-		AttackSound: assets.AudioSwordAttack,
-		AckSound:    assets.AudioAckEvil,
-		DieSound:    assets.AudioDieMonster,
+		Image:           assets.ImageUnitDarkElfFighter,
+		ProjectileImage: assets.ImageProjectileArrow,
+		AttackSound:     assets.AudioSwordAttack,
+		AckSound:        assets.AudioAckEvil,
+		DieSound:        assets.AudioDieMonster,
 
 		Stats: UnitStatsContainer{
 			MaxHP:   10,
 			RegenHP: 0,
 
-			BaseSpeed: 5,
+			BaseSpeed:    5,
+			WaitRecovery: 3,
 
 			Attack:         7,
 			AttackRange:    1,
@@ -274,17 +287,19 @@ var UnitArchetypeList = []*UnitArchetype{
 		Grade:  2,
 		Recipe: makeSimpleRecipe("DD"),
 
-		Image:       assets.ImageUnitSkeleton,
-		AttackSound: assets.AudioBluntAttack,
-		AckSound:    assets.AudioAckEvil,
-		DieSound:    assets.AudioDieMonster,
+		Image:           assets.ImageUnitSkeleton,
+		ProjectileImage: assets.ImageProjectileDarkball,
+		AttackSound:     assets.AudioBluntAttack,
+		AckSound:        assets.AudioAckEvil,
+		DieSound:        assets.AudioDieMonster,
 
 		Stats: UnitStatsContainer{
 			MaxHP:     15,
 			AirResist: 1,
 			RegenHP:   0,
 
-			BaseSpeed: 4,
+			BaseSpeed:    4,
+			WaitRecovery: 3,
 
 			Attack:         5,
 			AttackRange:    1,
@@ -302,16 +317,18 @@ var UnitArchetypeList = []*UnitArchetype{
 		Grade:  3,
 		Recipe: makeSimpleRecipe("DLA"),
 
-		Image:       assets.ImageUnitDarkElfAssassin,
-		AttackSound: assets.AudioBowAttack,
-		AckSound:    assets.AudioAckEvil,
-		DieSound:    assets.AudioDieMonster,
+		Image:           assets.ImageUnitDarkElfAssassin,
+		ProjectileImage: assets.ImageProjectileArrow,
+		AttackSound:     assets.AudioBowAttack,
+		AckSound:        assets.AudioAckEvil,
+		DieSound:        assets.AudioDieMonster,
 
 		Stats: UnitStatsContainer{
 			MaxHP:   12,
 			RegenHP: 0,
 
-			BaseSpeed: 5,
+			BaseSpeed:    5,
+			WaitRecovery: 3,
 
 			Attack:         7,
 			AttackRange:    4,
@@ -328,16 +345,18 @@ var UnitArchetypeList = []*UnitArchetype{
 		Grade:  1,
 		Recipe: makeSimpleRecipe("L"),
 
-		Image:       assets.ImageUnitLightSlime,
-		AttackSound: assets.AudioBluntAttack,
-		AckSound:    assets.AudioAckSpirit,
-		DieSound:    assets.AudioDieGaah,
+		Image:           assets.ImageUnitLightSlime,
+		ProjectileImage: assets.ImageProjectileMagicball,
+		AttackSound:     assets.AudioBluntAttack,
+		AckSound:        assets.AudioAckSpirit,
+		DieSound:        assets.AudioDieGaah,
 
 		Stats: UnitStatsContainer{
 			MaxHP:   10,
 			RegenHP: 0,
 
-			BaseSpeed: 3,
+			BaseSpeed:    3,
+			WaitRecovery: 3,
 
 			Attack:         4,
 			AttackRange:    1,
@@ -354,17 +373,19 @@ var UnitArchetypeList = []*UnitArchetype{
 		Grade:  2,
 		Recipe: makeSimpleRecipe("WW"),
 
-		Image:       assets.ImageUnitWaterElemental,
-		AttackSound: assets.AudioBluntAttack,
-		AckSound:    assets.AudioAckSpirit,
-		DieSound:    assets.AudioDieMonster,
+		Image:           assets.ImageUnitWaterElemental,
+		ProjectileImage: assets.ImageProjectileMagicball,
+		AttackSound:     assets.AudioBluntAttack,
+		AckSound:        assets.AudioAckSpirit,
+		DieSound:        assets.AudioDieMonster,
 
 		Stats: UnitStatsContainer{
 			MaxHP:   7,
 			Armor:   3,
 			RegenHP: 0,
 
-			BaseSpeed: 6,
+			BaseSpeed:    6,
+			WaitRecovery: 3,
 
 			Attack:         4,
 			AttackRange:    1,
@@ -381,16 +402,18 @@ var UnitArchetypeList = []*UnitArchetype{
 		Grade:  2,
 		Recipe: makeSimpleRecipe("AW"),
 
-		Image:       assets.ImageUnitIceStalker,
-		AttackSound: assets.AudioBluntAttack,
-		AckSound:    assets.AudioAckSpirit,
-		DieSound:    assets.AudioDieMonster,
+		Image:           assets.ImageUnitIceStalker,
+		ProjectileImage: assets.ImageProjectileMagicball,
+		AttackSound:     assets.AudioBluntAttack,
+		AckSound:        assets.AudioAckSpirit,
+		DieSound:        assets.AudioDieMonster,
 
 		Stats: UnitStatsContainer{
 			MaxHP:   9,
 			RegenHP: 0,
 
-			BaseSpeed: 7,
+			BaseSpeed:    7,
+			WaitRecovery: 3,
 
 			Attack:         6,
 			AttackRange:    1,
@@ -407,16 +430,18 @@ var UnitArchetypeList = []*UnitArchetype{
 		Grade:  2,
 		Recipe: makeSimpleRecipe("LD"),
 
-		Image:       assets.ImageUnitElfScout,
-		AttackSound: assets.AudioDaggerAttack,
-		AckSound:    assets.AudioAckNormal,
-		DieSound:    assets.AudioDieNormal,
+		Image:           assets.ImageUnitElfScout,
+		ProjectileImage: assets.ImageProjectileArrow,
+		AttackSound:     assets.AudioDaggerAttack,
+		AckSound:        assets.AudioAckNormal,
+		DieSound:        assets.AudioDieNormal,
 
 		Stats: UnitStatsContainer{
 			MaxHP:   9,
 			RegenHP: 0,
 
-			BaseSpeed: 6,
+			BaseSpeed:    6,
+			WaitRecovery: 3,
 
 			Attack:         3,
 			AttackRange:    1,
@@ -434,16 +459,18 @@ var UnitArchetypeList = []*UnitArchetype{
 		Grade:  3,
 		Recipe: makeSimpleRecipe("FWA"),
 
-		Image:       assets.ImageUnitSorceress,
-		AttackSound: assets.AudioMagicAttack,
-		AckSound:    assets.AudioAckSpirit,
-		DieSound:    assets.AudioDieAwawa,
+		Image:           assets.ImageUnitSorceress,
+		ProjectileImage: assets.ImageProjectileFireball,
+		AttackSound:     assets.AudioMagicAttack,
+		AckSound:        assets.AudioAckSpirit,
+		DieSound:        assets.AudioDieAwawa,
 
 		Stats: UnitStatsContainer{
 			MaxHP:   4,
 			RegenHP: 0,
 
-			BaseSpeed: 4,
+			BaseSpeed:    4,
+			WaitRecovery: 3,
 
 			Attack:         5,
 			AttackRange:    8,
@@ -461,16 +488,18 @@ var UnitArchetypeList = []*UnitArchetype{
 		Grade:  3,
 		Recipe: makeSimpleRecipe("LDA"),
 
-		Image:       assets.ImageUnitElfArcher,
-		AttackSound: assets.AudioBowAttack,
-		AckSound:    assets.AudioAckNormal,
-		DieSound:    assets.AudioDieGaah,
+		Image:           assets.ImageUnitElfArcher,
+		ProjectileImage: assets.ImageProjectileArrow,
+		AttackSound:     assets.AudioBowAttack,
+		AckSound:        assets.AudioAckNormal,
+		DieSound:        assets.AudioDieGaah,
 
 		Stats: UnitStatsContainer{
 			MaxHP:   10,
 			RegenHP: 0,
 
-			BaseSpeed: 5,
+			BaseSpeed:    5,
+			WaitRecovery: 3,
 
 			Attack:         5,
 			AttackRange:    5,
@@ -488,16 +517,18 @@ var UnitArchetypeList = []*UnitArchetype{
 		Grade:  3,
 		Recipe: makeSimpleRecipe("LLA"),
 
-		Image:       assets.ImageUnitBishop,
-		AttackSound: assets.AudioBluntAttack,
-		AckSound:    assets.AudioAckNormal,
-		DieSound:    assets.AudioDieNormal,
+		Image:           assets.ImageUnitBishop,
+		ProjectileImage: assets.ImageProjectileMagicball,
+		AttackSound:     assets.AudioBluntAttack,
+		AckSound:        assets.AudioAckNormal,
+		DieSound:        assets.AudioDieNormal,
 
 		Stats: UnitStatsContainer{
 			MaxHP:   16,
 			RegenHP: 0,
 
-			BaseSpeed: 3,
+			BaseSpeed:    3,
+			WaitRecovery: 3,
 
 			HolyAttack:     3,
 			Attack:         5,
@@ -515,16 +546,18 @@ var UnitArchetypeList = []*UnitArchetype{
 		Grade:  2,
 		Recipe: makeSimpleRecipe("DF"),
 
-		Image:       assets.ImageUnitGoburin,
-		AttackSound: assets.AudioBowAttack,
-		AckSound:    assets.AudioAckNormal,
-		DieSound:    assets.AudioDieGaah,
+		Image:           assets.ImageUnitGoburin,
+		ProjectileImage: assets.ImageProjectileArrow,
+		AttackSound:     assets.AudioBowAttack,
+		AckSound:        assets.AudioAckNormal,
+		DieSound:        assets.AudioDieGaah,
 
 		Stats: UnitStatsContainer{
 			MaxHP:   7,
 			RegenHP: 0,
 
-			BaseSpeed: 5,
+			BaseSpeed:    5,
+			WaitRecovery: 2,
 
 			Attack:         2,
 			AttackRange:    2,
@@ -542,16 +575,18 @@ var UnitArchetypeList = []*UnitArchetype{
 		Grade:  3,
 		Recipe: makeSimpleRecipe("WLD"),
 
-		Image:       assets.ImageUnitPaladin,
-		AttackSound: assets.AudioSwordAttack,
-		AckSound:    assets.AudioAckNormal,
-		DieSound:    assets.AudioDieNormal,
+		Image:           assets.ImageUnitPaladin,
+		ProjectileImage: assets.ImageProjectileMagicball,
+		AttackSound:     assets.AudioSwordAttack,
+		AckSound:        assets.AudioAckNormal,
+		DieSound:        assets.AudioDieNormal,
 
 		Stats: UnitStatsContainer{
 			MaxHP:   18,
 			RegenHP: 1,
 
-			BaseSpeed: 3,
+			BaseSpeed:    3,
+			WaitRecovery: 3,
 
 			Attack:         6,
 			AttackRange:    1,
@@ -569,22 +604,53 @@ var UnitArchetypeList = []*UnitArchetype{
 		Grade:  3,
 		Recipe: makeSimpleRecipe("DWW"),
 
-		Image:       assets.ImageUnitReaper,
-		AttackSound: assets.AudioSwordAttack,
-		AckSound:    assets.AudioAckEvil,
-		DieSound:    assets.AudioDieMonster,
+		Image:           assets.ImageUnitReaper,
+		ProjectileImage: assets.ImageProjectileDarkball,
+		AttackSound:     assets.AudioSwordAttack,
+		AckSound:        assets.AudioAckEvil,
+		DieSound:        assets.AudioDieMonster,
 
 		Stats: UnitStatsContainer{
 			MaxHP:   13,
 			RegenHP: 0,
 
-			BaseSpeed: 5,
-			Lifesteal: 0.6,
+			BaseSpeed:    5,
+			WaitRecovery: 3,
+			Lifesteal:    0.6,
 
 			Attack:         5,
 			AttackRange:    2,
 			Archer:         false,
 			AttackRecovery: 2,
+			ApplySlow:      0,
+			AttackCost:     4,
+			AttackArea:     AttackAreaSingle,
+		},
+	},
+
+	{
+		Name:   "Lich",
+		Grade:  3,
+		Recipe: makeSimpleRecipe("DDD"),
+
+		Image:           assets.ImageUnitLich,
+		ProjectileImage: assets.ImageProjectileDarkball,
+		AttackSound:     assets.AudioMagicAttack,
+		AckSound:        assets.AudioAckEvil,
+		DieSound:        assets.AudioDieMonster,
+
+		Stats: UnitStatsContainer{
+			MaxHP:   12,
+			RegenHP: 0,
+			Armor:   2,
+
+			BaseSpeed:    5,
+			WaitRecovery: 5,
+
+			Attack:         6,
+			AttackRange:    3,
+			Archer:         true,
+			AttackRecovery: 3,
 			ApplySlow:      0,
 			AttackCost:     4,
 			AttackArea:     AttackAreaSingle,
@@ -597,16 +663,18 @@ var UnitArchetypeList = []*UnitArchetype{
 		Grade:  3,
 		Recipe: makeSimpleRecipe("FFW"),
 
-		Image:       assets.ImageUnitTroll,
-		AttackSound: assets.AudioBluntAttack,
-		AckSound:    assets.AudioAckEvil,
-		DieSound:    assets.AudioDieMonster,
+		Image:           assets.ImageUnitTroll,
+		ProjectileImage: assets.ImageProjectileFireball,
+		AttackSound:     assets.AudioBluntAttack,
+		AckSound:        assets.AudioAckEvil,
+		DieSound:        assets.AudioDieMonster,
 
 		Stats: UnitStatsContainer{
 			MaxHP:   21,
 			RegenHP: 3,
 
-			BaseSpeed: 3,
+			BaseSpeed:    3,
+			WaitRecovery: 3,
 
 			Attack:         9,
 			AttackRange:    1,

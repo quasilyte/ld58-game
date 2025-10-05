@@ -107,6 +107,8 @@ func (c *PlayMenuController) startGame(difficulty int) {
 	session.Campaign.Inventory.PushIngredient(dat.GetIngredient("Sylph Favor"))
 	session.Campaign.Inventory.PushIngredient(dat.GetIngredient("Lavium"))
 	session.Campaign.Inventory.PushIngredient(dat.GetIngredient("Lavium"))
+	session.Campaign.Inventory.PushIngredient(dat.GetIngredient("Lich Phylactery"))
+	session.Campaign.Inventory.PushIngredient(dat.GetIngredient("Lich Phylactery"))
 
 	session.Campaign.Units = []*dat.UnitSlot{
 		{},
