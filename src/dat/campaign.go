@@ -1,0 +1,213 @@
+package dat
+
+import (
+	"strings"
+)
+
+type Campaign struct {
+	Difficulty    int
+	Mission       int
+	Units         []*UnitSlot
+	Inventory     *Inventory
+	RunesUnlocked int
+}
+
+type Mission struct {
+	IntermissionTitle string
+	IntermissionText  string
+	SkipRoster        bool
+	Combat            *CombatTemplate
+	PostHook          func(c *Campaign)
+	Reset             func(c *Campaign)
+}
+
+type CombatTemplate struct {
+	Enemies   []string
+	Spawnable map[int][]string
+	Map       [][]rune
+
+	RewardLevel int
+}
+
+func parseMap(rows []string) [][]rune {
+	result := make([][]rune, len(rows))
+	for i, rawRow := range rows {
+		s := strings.ReplaceAll(rawRow, " ", "")
+		row := make([]rune, len(s))
+		for j, ch := range s {
+			row[j] = ch
+		}
+		result[i] = row
+	}
+	return result
+}
+
+var MissionList = []*Mission{
+	{
+		IntermissionTitle: "Binding a Creature",
+		IntermissionText: strings.Join([]string{
+			"Summon your first minion.",
+			"You can mix more than one ingredient.",
+		}, "\n"),
+		Combat: nil,
+		PostHook: func(c *Campaign) {
+			// The player designed one unit.
+			// Turn it into multiple.
+			// Make more units if player used only 1 ingredient.
+			numUnits := 1
+			if len(c.Units[0].Ingredients) == 1 {
+				numUnits = 3
+			}
+			for i := 0; i < numUnits; i++ {
+				cloned := c.Units[0].Clone()
+				c.Units = append(c.Units, cloned)
+			}
+		},
+	},
+
+	{
+		IntermissionTitle: "Commanding an Army",
+		IntermissionText: strings.Join([]string{
+			"I cloned your servitor.",
+			"Use this army to destroy my enemies.",
+		}, "\n"),
+		SkipRoster: true,
+		Reset: func(c *Campaign) {
+			// Have to undo the cloning and decrease the mission.
+			c.Units = c.Units[:1]
+			c.Mission--
+		},
+		PostHook: func(c *Campaign) {
+			c.Inventory.Ingredients = c.Inventory.Ingredients[:0]
+			c.Inventory.PushIngredient(GetIngredient("Candle"))
+			c.Inventory.PushIngredient(GetIngredient("Skull"))
+			c.Units = c.Units[:0]
+			c.RunesUnlocked = 3
+		},
+		Combat: &CombatTemplate{
+			RewardLevel: 2,
+			Enemies: []string{
+				"Goburin",
+				"Wisp",
+			},
+			Map: parseMap([]string{
+				". M M . F F .",
+				". . F . . . .",
+				". . M . . . .",
+				". . M . . . .",
+				". . . . . . F",
+			}),
+		},
+	},
+
+	{
+		IntermissionTitle: "Reshaping the Army",
+		IntermissionText: strings.Join([]string{
+			"You have more ingredients now.",
+			"Rebuild your army with stronger minions.",
+			"",
+			"You can now switch unit rune pages.",
+		}, "\n"),
+		PostHook: func(c *Campaign) {
+		},
+		Combat: &CombatTemplate{
+			RewardLevel: 1,
+			Enemies: []string{
+				"Skeleton",
+				"Skeleton",
+				"Dark Slime",
+				"Dark Slime",
+			},
+			Map: parseMap([]string{
+				". . . M . . . . F",
+				". . . . . . . . F",
+				". . . M . . . . .",
+				". . . . . . . . F",
+				". M . . . . . . .",
+				". . . . . . . . .",
+			}),
+		},
+	},
+
+	{
+		IntermissionTitle: "Reshaping the Army",
+		IntermissionText: strings.Join([]string{
+			"Forests can provide cover from ranged attacks.",
+			"Use landscape to your advantage.",
+		}, "\n"),
+		PostHook: func(c *Campaign) {
+			c.RunesUnlocked = 4
+		},
+		Combat: &CombatTemplate{
+			RewardLevel: 1,
+			Enemies: []string{
+				"Dark Elf Assassin",
+				"Dark Elf Assassin",
+				"Dark Elf Assassin",
+			},
+			Map: parseMap([]string{
+				". . . F . F . F F",
+				". . . . . F F F F",
+				". . . F . . . F F",
+				". . . . . . . F F",
+				". M . . . F F . .",
+				". . . . . F F . .",
+			}),
+		},
+	},
+
+	{
+		IntermissionTitle: "Fire that Burns",
+		IntermissionText: strings.Join([]string{
+			"Do not cluster your units together.",
+			"Unless you want them go ablaze.",
+		}, "\n"),
+		PostHook: func(c *Campaign) {
+		},
+		Combat: &CombatTemplate{
+			RewardLevel: 1,
+			Enemies: []string{
+				"Fire Spirit",
+				"Fire Spirit",
+				"Fire Spirit",
+				"Flamethrower",
+				"Flamethrower",
+			},
+			Map: parseMap([]string{
+				". . . M M . . M .",
+				". . . . M . . . .",
+				". . . . . . . . .",
+				". . . . . . . M .",
+				"F . . . . M . . .",
+			}),
+		},
+	},
+
+	{
+		IntermissionTitle: "One after Another",
+		IntermissionText: strings.Join([]string{
+			"The enemies will come in waves!",
+		}, "\n"),
+		PostHook: func(c *Campaign) {
+		},
+		Combat: &CombatTemplate{
+			RewardLevel: 3,
+			Enemies: []string{
+				"Elven Scout",
+				"Elven Scout",
+				"Elven Scout",
+			},
+			Spawnable: map[int][]string{
+				9:  {"Paladin", "Paladin"},
+				18: {"Elven Longearman", "Elven Longearman", "Elven Longearman"},
+			},
+			Map: parseMap([]string{
+				". . . M M . . M . . . . .",
+				". . . . M . . . . F . . .",
+				". . . . . . . . . . F . .",
+				". . . . . . . M . F F . .",
+				"F . . . . M F F F F F . .",
+			}),
+		},
+	},
+}

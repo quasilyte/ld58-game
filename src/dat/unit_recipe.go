@@ -1,0 +1,572 @@
+package dat
+
+import (
+	"fmt"
+
+	resource "github.com/quasilyte/ebitengine-resource"
+	"github.com/quasilyte/ld58-game/src/assets"
+)
+
+type UnitRecipe struct {
+	Elements []MagicElement
+	Mask     uint64
+	HasDeath bool
+	HasFire  bool
+	HasAir   bool
+	HasWater bool
+}
+
+type UnitArchetype struct {
+	Name     string
+	AliasFor string
+	Grade    int
+	Recipe   *UnitRecipe
+
+	Image       resource.ImageID
+	AttackSound resource.AudioID
+	AckSound    resource.AudioID
+	DieSound    resource.AudioID
+
+	Stats UnitStatsContainer
+}
+
+func makeSimpleRecipe(s string) *UnitRecipe {
+	r := &UnitRecipe{}
+	mask := uint64(0)
+	for _, ch := range s {
+		var e MagicElement
+		switch ch {
+		case 'W':
+			e = MagicElementWater
+			r.HasWater = true
+		case 'F':
+			e = MagicElementFire
+			r.HasFire = true
+		case 'A':
+			e = MagicElementAir
+			r.HasAir = true
+		case 'D':
+			e = MagicElementDeath
+			r.HasDeath = true
+		case 'L':
+			e = MagicElementLife
+		default:
+			panic(fmt.Errorf("invalid recipe char: %c", ch))
+		}
+		mask |= uint64(1 << e)
+		mask <<= 8
+		r.Elements = append(r.Elements, e)
+	}
+	r.Mask = mask
+	return r
+}
+
+var UnitArchetypeList = []*UnitArchetype{
+	{
+		Name:   "Fire Spirit",
+		Grade:  1,
+		Recipe: makeSimpleRecipe("F"),
+
+		Image:       assets.ImageUnitFireSpirit,
+		AttackSound: assets.AudioBluntAttack,
+		AckSound:    assets.AudioAckSpirit,
+		DieSound:    assets.AudioDieAwawa,
+
+		Stats: UnitStatsContainer{
+			MaxHP:   8,
+			RegenHP: 0,
+
+			BaseSpeed: 4,
+
+			Attack:         7,
+			AttackRange:    1,
+			Archer:         false,
+			AttackRecovery: 6,
+			AttackCost:     2,
+			ApplySlow:      0,
+			AttackArea:     AttackAreaAround,
+		},
+	},
+
+	{AliasFor: "Flamethrower", Recipe: makeSimpleRecipe("AAF")},
+	{
+		Name:   "Flamethrower",
+		Grade:  3,
+		Recipe: makeSimpleRecipe("FFA"),
+
+		Image:       assets.ImageUnitFlamethrower,
+		AttackSound: assets.AudioBluntAttack,
+		AckSound:    assets.AudioAckEvil,
+		DieSound:    assets.AudioDieAwawa,
+
+		Stats: UnitStatsContainer{
+			MaxHP:   10,
+			RegenHP: 0,
+
+			BaseSpeed: 6,
+
+			Attack:         6,
+			AttackRange:    4,
+			Archer:         true,
+			AttackRecovery: 3,
+			AttackCost:     5,
+			ApplySlow:      0,
+			AttackArea:     AttackAreaAround,
+		},
+	},
+
+	{
+		Name:   "Eldenwisp",
+		Grade:  2,
+		Recipe: makeSimpleRecipe("AA"),
+
+		Image:       assets.ImageUnitEldenwisp,
+		AttackSound: assets.AudioBluntAttack,
+		AckSound:    assets.AudioAckSpirit,
+		DieSound:    assets.AudioDieAwawa,
+
+		Stats: UnitStatsContainer{
+			MaxHP:   17,
+			RegenHP: 0,
+
+			BaseSpeed: 4,
+			Flying:    true,
+
+			Attack:         6,
+			AttackRange:    1,
+			Archer:         false,
+			AttackRecovery: 3,
+			AttackCost:     2,
+			ApplySlow:      0,
+			AttackArea:     AttackAreaSingle,
+		},
+	},
+
+	{
+		Name:   "Wisp",
+		Grade:  1,
+		Recipe: makeSimpleRecipe("A"),
+
+		Image:       assets.ImageUnitWisp,
+		AttackSound: assets.AudioBluntAttack,
+		AckSound:    assets.AudioAckSpirit,
+		DieSound:    assets.AudioDieAwawa,
+
+		Stats: UnitStatsContainer{
+			MaxHP:     10,
+			AirResist: 1,
+			RegenHP:   0,
+
+			BaseSpeed: 4,
+
+			Attack:         6,
+			AttackRange:    1,
+			Archer:         false,
+			AttackRecovery: 3,
+			AttackCost:     2,
+			ApplySlow:      0,
+			AttackArea:     AttackAreaSingle,
+		},
+	},
+
+	{
+		Name:   "Dark Slime",
+		Grade:  1,
+		Recipe: makeSimpleRecipe("D"),
+
+		Image:       assets.ImageUnitDarkSlime,
+		AttackSound: assets.AudioBluntAttack,
+		AckSound:    assets.AudioAckSpirit,
+		DieSound:    assets.AudioDieGaah,
+
+		Stats: UnitStatsContainer{
+			MaxHP:   9,
+			RegenHP: 0,
+
+			BaseSpeed: 3,
+
+			Attack:         6,
+			AttackRange:    1,
+			Archer:         false,
+			AttackRecovery: 5,
+			AttackCost:     3,
+			ApplySlow:      0,
+			AttackArea:     AttackAreaSingle,
+		},
+	},
+
+	{
+		Name:   "Dark Elf Fighter",
+		Grade:  2,
+		Recipe: makeSimpleRecipe("DL"),
+
+		Image:       assets.ImageUnitDarkElfFighter,
+		AttackSound: assets.AudioSwordAttack,
+		AckSound:    assets.AudioAckEvil,
+		DieSound:    assets.AudioDieMonster,
+
+		Stats: UnitStatsContainer{
+			MaxHP:   10,
+			RegenHP: 0,
+
+			BaseSpeed: 5,
+
+			Attack:         7,
+			AttackRange:    1,
+			Archer:         false,
+			AttackRecovery: 5,
+			AttackCost:     3,
+			ApplySlow:      0,
+			AttackArea:     AttackAreaSingle,
+		},
+	},
+
+	{
+		Name:   "Skeleton",
+		Grade:  2,
+		Recipe: makeSimpleRecipe("DD"),
+
+		Image:       assets.ImageUnitSkeleton,
+		AttackSound: assets.AudioBluntAttack,
+		AckSound:    assets.AudioAckEvil,
+		DieSound:    assets.AudioDieMonster,
+
+		Stats: UnitStatsContainer{
+			MaxHP:     15,
+			AirResist: 1,
+			RegenHP:   0,
+
+			BaseSpeed: 4,
+
+			Attack:         5,
+			AttackRange:    1,
+			Archer:         false,
+			AttackRecovery: 5,
+			AttackCost:     2,
+			ApplySlow:      0,
+			AttackArea:     AttackAreaSingle,
+		},
+	},
+
+	{AliasFor: "Dark Elf Assassin", Recipe: makeSimpleRecipe("AAD")},
+	{
+		Name:   "Dark Elf Assassin",
+		Grade:  3,
+		Recipe: makeSimpleRecipe("DLA"),
+
+		Image:       assets.ImageUnitDarkElfAssassin,
+		AttackSound: assets.AudioBowAttack,
+		AckSound:    assets.AudioAckEvil,
+		DieSound:    assets.AudioDieMonster,
+
+		Stats: UnitStatsContainer{
+			MaxHP:   12,
+			RegenHP: 0,
+
+			BaseSpeed: 5,
+
+			Attack:         7,
+			AttackRange:    4,
+			Archer:         true,
+			AttackRecovery: 5,
+			AttackCost:     4,
+			ApplySlow:      0,
+			AttackArea:     AttackAreaSingle,
+		},
+	},
+
+	{
+		Name:   "Light Slime",
+		Grade:  1,
+		Recipe: makeSimpleRecipe("L"),
+
+		Image:       assets.ImageUnitLightSlime,
+		AttackSound: assets.AudioBluntAttack,
+		AckSound:    assets.AudioAckSpirit,
+		DieSound:    assets.AudioDieGaah,
+
+		Stats: UnitStatsContainer{
+			MaxHP:   10,
+			RegenHP: 0,
+
+			BaseSpeed: 3,
+
+			Attack:         4,
+			AttackRange:    1,
+			Archer:         false,
+			AttackRecovery: 4,
+			AttackCost:     3,
+			ApplySlow:      0,
+			AttackArea:     AttackAreaSingle,
+		},
+	},
+
+	{
+		Name:   "Water Elemental",
+		Grade:  2,
+		Recipe: makeSimpleRecipe("WW"),
+
+		Image:       assets.ImageUnitWaterElemental,
+		AttackSound: assets.AudioBluntAttack,
+		AckSound:    assets.AudioAckSpirit,
+		DieSound:    assets.AudioDieMonster,
+
+		Stats: UnitStatsContainer{
+			MaxHP:   7,
+			Armor:   3,
+			RegenHP: 0,
+
+			BaseSpeed: 6,
+
+			Attack:         4,
+			AttackRange:    1,
+			Archer:         false,
+			AttackRecovery: 4,
+			AttackCost:     2,
+			ApplySlow:      0,
+			AttackArea:     AttackAreaSingle,
+		},
+	},
+
+	{
+		Name:   "Ice Stalker",
+		Grade:  2,
+		Recipe: makeSimpleRecipe("AW"),
+
+		Image:       assets.ImageUnitIceStalker,
+		AttackSound: assets.AudioBluntAttack,
+		AckSound:    assets.AudioAckSpirit,
+		DieSound:    assets.AudioDieMonster,
+
+		Stats: UnitStatsContainer{
+			MaxHP:   9,
+			RegenHP: 0,
+
+			BaseSpeed: 7,
+
+			Attack:         6,
+			AttackRange:    1,
+			Archer:         false,
+			AttackRecovery: 5,
+			AttackCost:     1,
+			ApplySlow:      1,
+			AttackArea:     AttackAreaSingle,
+		},
+	},
+
+	{
+		Name:   "Elven Scout",
+		Grade:  2,
+		Recipe: makeSimpleRecipe("LD"),
+
+		Image:       assets.ImageUnitElfScout,
+		AttackSound: assets.AudioDaggerAttack,
+		AckSound:    assets.AudioAckNormal,
+		DieSound:    assets.AudioDieNormal,
+
+		Stats: UnitStatsContainer{
+			MaxHP:   9,
+			RegenHP: 0,
+
+			BaseSpeed: 6,
+
+			Attack:         3,
+			AttackRange:    1,
+			Archer:         false,
+			AttackRecovery: 2,
+			AttackCost:     3,
+			ApplySlow:      0,
+			AttackArea:     AttackAreaSingle,
+		},
+	},
+
+	{AliasFor: "Sorceress", Recipe: makeSimpleRecipe("AWF")},
+	{
+		Name:   "Sorceress",
+		Grade:  3,
+		Recipe: makeSimpleRecipe("FWA"),
+
+		Image:       assets.ImageUnitSorceress,
+		AttackSound: assets.AudioBowAttack,
+		AckSound:    assets.AudioAckSpirit,
+		DieSound:    assets.AudioDieAwawa,
+
+		Stats: UnitStatsContainer{
+			MaxHP:   4,
+			RegenHP: 0,
+
+			BaseSpeed: 4,
+
+			Attack:         5,
+			AttackRange:    8,
+			Archer:         true,
+			AttackRecovery: 4,
+			AttackCost:     4,
+			ApplySlow:      0,
+			AttackArea:     AttackAreaSingle,
+		},
+	},
+
+	{AliasFor: "Elven Longearman", Recipe: makeSimpleRecipe("ALD")},
+	{
+		Name:   "Elven Longearman",
+		Grade:  3,
+		Recipe: makeSimpleRecipe("LDA"),
+
+		Image:       assets.ImageUnitElfArcher,
+		AttackSound: assets.AudioBowAttack,
+		AckSound:    assets.AudioAckNormal,
+		DieSound:    assets.AudioDieGaah,
+
+		Stats: UnitStatsContainer{
+			MaxHP:   10,
+			RegenHP: 0,
+
+			BaseSpeed: 5,
+
+			Attack:         5,
+			AttackRange:    5,
+			Archer:         true,
+			AttackRecovery: 4,
+			AttackCost:     3,
+			ApplySlow:      0,
+			AttackArea:     AttackAreaSingle,
+		},
+	},
+
+	{AliasFor: "Bishop", Recipe: makeSimpleRecipe("ALL")},
+	{
+		Name:   "Bishop",
+		Grade:  3,
+		Recipe: makeSimpleRecipe("LLA"),
+
+		Image:       assets.ImageUnitBishop,
+		AttackSound: assets.AudioBluntAttack,
+		AckSound:    assets.AudioAckNormal,
+		DieSound:    assets.AudioDieNormal,
+
+		Stats: UnitStatsContainer{
+			MaxHP:   16,
+			RegenHP: 0,
+
+			BaseSpeed: 3,
+
+			HolyAttack:     3,
+			Attack:         5,
+			AttackRange:    3,
+			Archer:         false,
+			AttackRecovery: 3,
+			AttackCost:     1,
+			ApplySlow:      0,
+			AttackArea:     AttackAreaSingle,
+		},
+	},
+
+	{
+		Name:   "Goburin",
+		Grade:  2,
+		Recipe: makeSimpleRecipe("DF"),
+
+		Image:       assets.ImageUnitGoburin,
+		AttackSound: assets.AudioBowAttack,
+		AckSound:    assets.AudioAckNormal,
+		DieSound:    assets.AudioDieGaah,
+
+		Stats: UnitStatsContainer{
+			MaxHP:   7,
+			RegenHP: 0,
+
+			BaseSpeed: 5,
+
+			Attack:         2,
+			AttackRange:    2,
+			Archer:         false,
+			AttackRecovery: 3,
+			AttackCost:     3,
+			ApplySlow:      0,
+			AttackArea:     AttackAreaSingle,
+		},
+	},
+
+	{AliasFor: "Paladin", Recipe: makeSimpleRecipe("FLD")},
+	{
+		Name:   "Paladin",
+		Grade:  3,
+		Recipe: makeSimpleRecipe("WLD"),
+
+		Image:       assets.ImageUnitPaladin,
+		AttackSound: assets.AudioSwordAttack,
+		AckSound:    assets.AudioAckNormal,
+		DieSound:    assets.AudioDieNormal,
+
+		Stats: UnitStatsContainer{
+			MaxHP:   18,
+			RegenHP: 1,
+
+			BaseSpeed: 3,
+
+			Attack:         6,
+			AttackRange:    1,
+			Archer:         false,
+			AttackRecovery: 3,
+			ApplySlow:      0,
+			AttackCost:     2,
+			AttackArea:     AttackAreaSingle,
+		},
+	},
+
+	{AliasFor: "Reaper", Recipe: makeSimpleRecipe("DDW")},
+	{
+		Name:   "Reaper",
+		Grade:  3,
+		Recipe: makeSimpleRecipe("DWW"),
+
+		Image:       assets.ImageUnitReaper,
+		AttackSound: assets.AudioSwordAttack,
+		AckSound:    assets.AudioAckEvil,
+		DieSound:    assets.AudioDieMonster,
+
+		Stats: UnitStatsContainer{
+			MaxHP:   13,
+			RegenHP: 0,
+
+			BaseSpeed: 5,
+			Lifesteal: 0.6,
+
+			Attack:         5,
+			AttackRange:    2,
+			Archer:         false,
+			AttackRecovery: 2,
+			ApplySlow:      0,
+			AttackCost:     4,
+			AttackArea:     AttackAreaSingle,
+		},
+	},
+
+	{AliasFor: "Troll", Recipe: makeSimpleRecipe("WWF")},
+	{
+		Name:   "Troll",
+		Grade:  3,
+		Recipe: makeSimpleRecipe("FFW"),
+
+		Image:       assets.ImageUnitTroll,
+		AttackSound: assets.AudioBluntAttack,
+		AckSound:    assets.AudioAckEvil,
+		DieSound:    assets.AudioDieMonster,
+
+		Stats: UnitStatsContainer{
+			MaxHP:   20,
+			RegenHP: 3,
+
+			BaseSpeed: 3,
+
+			Attack:         9,
+			AttackRange:    1,
+			Archer:         false,
+			AttackRecovery: 6,
+			ApplySlow:      0,
+			AttackCost:     3,
+			AttackArea:     AttackAreaSingle,
+		},
+	},
+}

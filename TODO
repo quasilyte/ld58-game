@@ -1,0 +1,36 @@
+todo game:
+
+- archers
+  - projectiles
+- replace stars with colored elemental circles
++ simple computer ai
+  + archers should keep distance
+  - archers may kite
+  - random spread
+  - support ally
+- unit rebalance
+- difficulties
+
+todo template:
+
+* ui update without scene object update (and after scene update in game runner)
+
+* game.ChangeScene
+
+* hcols layout
+
+* convenient anchors
+
+* buttons with icons (*image instead of ID?)
+
+* missing audio sys update call
+
+* floating label
+
+* addtooltip for any widget
+
+* unit layers in pathing lib - moving around bodies that may block
+
+* game session
+
+* shader resources
