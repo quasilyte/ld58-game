@@ -1,12 +1,9 @@
 todo game:
 
-- unit rebalance
 - difficulties
 - different bg colors for missions
 - oleg
-  - add forest bonus info to unit tooltip
   - cant tooltip waited unit
-  - non intuitive - can select unit on your own (tutorial message?)
   - non intuitive - not enough moves to attack (tutorial message?)
   - unit page tooltip
   - wait button

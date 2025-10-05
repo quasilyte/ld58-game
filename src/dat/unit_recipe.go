@@ -27,7 +27,6 @@ func (r *UnitRecipe) Signature() string {
 		elems = r.Elements[:3]
 	}
 	elems = gslices.Clone(elems)
-	gslices.Sort(elems)
 	for _, e := range elems {
 		clr := graphics.FormatRGB(e.Color().Color())
 		chunks = append(chunks, fmt.Sprintf("[color=#%s]●[/color]", clr))
