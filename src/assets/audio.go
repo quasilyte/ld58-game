@@ -25,6 +25,10 @@ const (
 	AudioBluntAttack
 	AudioBluntAttack2
 
+	AudioMagicAttack
+	AudioMagicAttack2
+	AudioMagicAttack3
+
 	AudioFootstep
 	AudioFootstep2
 	AudioFootstep3
@@ -64,6 +68,10 @@ func registerAudioResources(loader *resource.Loader) {
 		AudioBowAttack:  {Path: "audio/sfx/bow_shot.wav", Volume: -0.1, Group: SoundGroupEffect},
 		AudioBowAttack2: {Path: "audio/sfx/bow_shot2.wav", Volume: -0.1, Group: SoundGroupEffect},
 		AudioBowAttack3: {Path: "audio/sfx/bow_shot3.wav", Volume: -0.1, Group: SoundGroupEffect},
+
+		AudioMagicAttack:  {Path: "audio/sfx/magic_shot.wav", Volume: -0.2, Group: SoundGroupEffect},
+		AudioMagicAttack2: {Path: "audio/sfx/magic_shot2.wav", Volume: -0.2, Group: SoundGroupEffect},
+		AudioMagicAttack3: {Path: "audio/sfx/magic_shot3.wav", Volume: -0.2, Group: SoundGroupEffect},
 
 		AudioBluntAttack:  {Path: "audio/sfx/blunt_attack.wav", Volume: -0.1, Group: SoundGroupEffect},
 		AudioBluntAttack2: {Path: "audio/sfx/blunt_attack2.wav", Volume: -0.1, Group: SoundGroupEffect},
@@ -108,6 +116,8 @@ func NumSamples(a resource.AudioID) int {
 	case AudioSwordAttack:
 		return 3
 	case AudioBowAttack:
+		return 3
+	case AudioMagicAttack:
 		return 3
 	case AudioBluntAttack:
 		return 2

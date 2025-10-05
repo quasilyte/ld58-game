@@ -124,7 +124,8 @@ func (c *RosterController) initUI() {
 		}
 		statsPanel.AddChild(statRows)
 		c.unitTitle = game.G.UI.NewText(gui.TextConfig{
-			Text: "?",
+			Text:        "?",
+			ForceBBCode: true,
 		})
 		statRows.AddChild(c.unitTitle)
 		statRows.AddChild(c.unitStatRows)
@@ -249,7 +250,7 @@ func (c *RosterController) updateUnitPreview() {
 		c.scaledPreview.Clear()
 		return
 	}
-	c.unitTitle.Label = c.slot.Archetype.Name + " " + strings.Repeat("★", c.slot.Archetype.Grade)
+	c.unitTitle.Label = c.slot.Archetype.Name + " " + c.archetype.Recipe.Signature()
 	c.setPreviewImage(c.slot.Archetype.Image)
 
 	c.stats = c.slot.CalcStats()

@@ -2,18 +2,37 @@ package dat
 
 import (
 	"fmt"
+	"strings"
 
+	graphics "github.com/quasilyte/ebitengine-graphics"
 	resource "github.com/quasilyte/ebitengine-resource"
+	"github.com/quasilyte/gslices"
 	"github.com/quasilyte/ld58-game/src/assets"
 )
 
 type UnitRecipe struct {
 	Elements []MagicElement
+	Raw      string
 	Mask     uint64
 	HasDeath bool
 	HasFire  bool
 	HasAir   bool
 	HasWater bool
+}
+
+func (r *UnitRecipe) Signature() string {
+	chunks := make([]string, 0, 3)
+	elems := r.Elements
+	if len(r.Elements) > 3 {
+		elems = r.Elements[:3]
+	}
+	elems = gslices.Clone(elems)
+	gslices.Sort(elems)
+	for _, e := range elems {
+		clr := graphics.FormatRGB(e.Color().Color())
+		chunks = append(chunks, fmt.Sprintf("[color=#%s]●[/color]", clr))
+	}
+	return strings.Join(chunks, "")
 }
 
 type UnitArchetype struct {
@@ -31,7 +50,9 @@ type UnitArchetype struct {
 }
 
 func makeSimpleRecipe(s string) *UnitRecipe {
-	r := &UnitRecipe{}
+	r := &UnitRecipe{
+		Raw: s,
+	}
 	mask := uint64(0)
 	for _, ch := range s {
 		var e MagicElement
@@ -50,6 +71,8 @@ func makeSimpleRecipe(s string) *UnitRecipe {
 			r.HasDeath = true
 		case 'L':
 			e = MagicElementLife
+		case 'x':
+			e = MagicElementArcane
 		default:
 			panic(fmt.Errorf("invalid recipe char: %c", ch))
 		}
@@ -61,6 +84,31 @@ func makeSimpleRecipe(s string) *UnitRecipe {
 	return r
 }
 
+func init() {
+	var extraRecipes []*UnitArchetype
+	for _, a := range UnitArchetypeList {
+		// W => WxW => WxWxW
+		// WW => WWxWW
+		switch len(a.Recipe.Elements) {
+		case 1:
+			extraRecipes = append(extraRecipes, &UnitArchetype{
+				AliasFor: a.Name,
+				Recipe:   makeSimpleRecipe(a.Recipe.Raw + "x" + a.Recipe.Raw),
+			})
+			extraRecipes = append(extraRecipes, &UnitArchetype{
+				AliasFor: a.Name,
+				Recipe:   makeSimpleRecipe(a.Recipe.Raw + "x" + a.Recipe.Raw + "x" + a.Recipe.Raw),
+			})
+		case 2:
+			extraRecipes = append(extraRecipes, &UnitArchetype{
+				AliasFor: a.Name,
+				Recipe:   makeSimpleRecipe(a.Recipe.Raw + "x" + a.Recipe.Raw),
+			})
+		}
+	}
+	UnitArchetypeList = append(UnitArchetypeList, extraRecipes...)
+}
+
 var UnitArchetypeList = []*UnitArchetype{
 	{
 		Name:   "Fire Spirit",
@@ -68,7 +116,7 @@ var UnitArchetypeList = []*UnitArchetype{
 		Recipe: makeSimpleRecipe("F"),
 
 		Image:       assets.ImageUnitFireSpirit,
-		AttackSound: assets.AudioBluntAttack,
+		AttackSound: assets.AudioMagicAttack,
 		AckSound:    assets.AudioAckSpirit,
 		DieSound:    assets.AudioDieAwawa,
 
@@ -95,7 +143,7 @@ var UnitArchetypeList = []*UnitArchetype{
 		Recipe: makeSimpleRecipe("FFA"),
 
 		Image:       assets.ImageUnitFlamethrower,
-		AttackSound: assets.AudioBluntAttack,
+		AttackSound: assets.AudioMagicAttack,
 		AckSound:    assets.AudioAckEvil,
 		DieSound:    assets.AudioDieAwawa,
 
@@ -387,7 +435,7 @@ var UnitArchetypeList = []*UnitArchetype{
 		Recipe: makeSimpleRecipe("FWA"),
 
 		Image:       assets.ImageUnitSorceress,
-		AttackSound: assets.AudioBowAttack,
+		AttackSound: assets.AudioMagicAttack,
 		AckSound:    assets.AudioAckSpirit,
 		DieSound:    assets.AudioDieAwawa,
 
@@ -555,7 +603,7 @@ var UnitArchetypeList = []*UnitArchetype{
 		DieSound:    assets.AudioDieMonster,
 
 		Stats: UnitStatsContainer{
-			MaxHP:   20,
+			MaxHP:   21,
 			RegenHP: 3,
 
 			BaseSpeed: 3,

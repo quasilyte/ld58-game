@@ -223,7 +223,7 @@ func (c *Controller) onUnitHover(u *unitNode) {
 	c.tooltipContents.AddChild(rows)
 
 	{
-		name := u.data.Archetype.Name + " " + strings.Repeat("★", u.data.Archetype.Grade)
+		name := u.data.Archetype.Name + " " + u.data.Archetype.Recipe.Signature()
 		rows.AddChild(game.G.UI.NewText(gui.TextConfig{Text: name}))
 	}
 
