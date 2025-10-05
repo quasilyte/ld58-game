@@ -263,6 +263,22 @@ func (c *Controller) onUnitHover(u *unitNode) {
 
 	rows.AddChild(game.G.UI.NewText(gui.TextConfig{}))
 
+	tile := c.world.data[u.data.Pos.Y][u.data.Pos.X].origTile
+	switch tile {
+	case tileForest:
+		rows.AddChild(game.G.UI.NewText(gui.TextConfig{
+			Text:      "[Forest: 50% ranged block]",
+			AlignLeft: true,
+			Color:     styles.ImportantTextColor.Color(),
+		}))
+	case tileHill:
+		rows.AddChild(game.G.UI.NewText(gui.TextConfig{
+			Text:      "[Mountain: 50% melee block]",
+			AlignLeft: true,
+			Color:     styles.ImportantTextColor.Color(),
+		}))
+	}
+
 	if u.data.Stats.Lifesteal > 0 {
 		rows.AddChild(game.G.UI.NewText(gui.TextConfig{
 			Text:      fmt.Sprintf("%d%% lifesteal", int(100*u.data.Stats.Lifesteal)),
