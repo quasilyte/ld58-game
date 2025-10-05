@@ -374,7 +374,7 @@ func (c *RosterController) updateUnitPreview() {
 		}))
 	case dat.AttackAreaRow:
 		c.unitStatRows.AddChild(game.G.UI.NewText(gui.TextConfig{
-			Text:      fmt.Sprintf("Attacks also damage left and right tiles"),
+			Text:      fmt.Sprintf("Also damages left and right tiles"),
 			AlignLeft: true,
 			Color:     styles.ImportantTextColor.Color(),
 		}))

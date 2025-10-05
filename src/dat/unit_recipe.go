@@ -560,7 +560,7 @@ var UnitArchetypeList = []*UnitArchetype{
 			BaseSpeed:    5,
 			WaitRecovery: 2,
 
-			Attack:         2,
+			Attack:         3,
 			AttackRange:    2,
 			Archer:         false,
 			AttackRecovery: 2,
@@ -643,7 +643,7 @@ var UnitArchetypeList = []*UnitArchetype{
 		DieSound:        assets.AudioDieMonster,
 
 		Stats: UnitStatsContainer{
-			MaxHP:   12,
+			MaxHP:   13,
 			RegenHP: 0,
 			Armor:   2,
 

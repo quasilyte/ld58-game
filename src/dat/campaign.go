@@ -148,8 +148,8 @@ var MissionList = []*Mission{
 			Map: parseMap([]string{
 				". . . F . F . F F",
 				". . . . . F F F F",
-				". . . F . . . F F",
-				". . . . . . . F F",
+				". . F F . . . F F",
+				". . F . . . . F F",
 				". M . . . F F . .",
 				". . . . . F F . .",
 			}),
@@ -234,16 +234,86 @@ var MissionList = []*Mission{
 				8:  {"Goburin"},
 				12: {"Goburin"},
 				14: {"Goburin"},
-				20: {"Troll", "Troll"},
+				20: {"Troll", "Troll", "Troll"},
 			},
 			Map: parseMap([]string{
-				"M . . . M . . . . . M",
-				". . . . . . M . . . .",
-				". . M M M . M M M . .",
-				". . . . M . . . M . .",
-				". . . . M . . . . . .",
-				". . M M M . M M . . .",
-				". . . . . . M . . M .",
+				"M F F . M . . . . . M",
+				"F . . . . . M . . . .",
+				"F . M M M . M M M . .",
+				"F F . . M . . . M . .",
+				". F . . M . . . . . .",
+				"F . M M M . M M . . .",
+				"F . . . . . M . . M .",
+			}),
+		},
+	},
+
+	{
+		IntermissionTitle: "Siege",
+		IntermissionText: strings.Join([]string{
+			"TODO",
+		}, "\n"),
+		PostHook: func(c *Campaign) {
+			c.RunesUnlocked = 5
+		},
+		Combat: &CombatTemplate{
+			RewardLevel: 2,
+			Enemies: []string{
+				"Sorceress",
+				"Sorceress",
+				"Eldenwisp",
+				"Eldenwisp",
+			},
+			Spawnable: map[int][]string{
+				6:  {"Wisp"},
+				8:  {"Wisp"},
+				10: {"Wisp"},
+				12: {"Wisp"},
+				15: {
+					"Sorceress",
+					"Light Slime", "Light Slime", "Light Slime", "Light Slime",
+					"Light Slime", "Light Slime",
+				},
+			},
+			Map: parseMap([]string{
+				". M M M M . F . . . . . F",
+				". . F . . . . . . . M F F",
+				"F . F . F . . . . M F F .",
+				". . F F . F F . . M F . .",
+				". . . F . . . . . . M . M",
+			}),
+		},
+	},
+
+	{
+		IntermissionTitle: "Grim Valley",
+		IntermissionText: strings.Join([]string{
+			"TODO",
+		}, "\n"),
+		PostHook: func(c *Campaign) {
+		},
+		Combat: &CombatTemplate{
+			RewardLevel: 2,
+			Enemies: []string{
+				"Reaper",
+				"Reaper",
+				"Reaper",
+				"Reaper",
+			},
+			Spawnable: map[int][]string{
+				5:  {"Skeleton"},
+				6:  {"Dark Slime"},
+				7:  {"Skeleton"},
+				8:  {"Dark Slime"},
+				20: {"Lich", "Lich", "Skeleton", "Skeleton", "Skeleton"},
+			},
+			Map: parseMap([]string{
+				". M M M M M M .",
+				". . . . M M . .",
+				". M M . M M . .",
+				". . . . . . . .",
+				". . . M . M M .",
+				". M M M M M M .",
 			}),
 		},
 	},

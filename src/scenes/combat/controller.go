@@ -287,7 +287,7 @@ func (c *Controller) onUnitHover(u *unitNode) {
 		rows.AddChild(game.G.UI.NewText(gui.TextConfig{
 			Text:      fmt.Sprintf("%d global damage reduction", u.data.Stats.Armor),
 			AlignLeft: true,
-			Color:     pickColor(u.data.Stats.FireResist).Color(),
+			Color:     styles.ImportantTextColor.Color(),
 		}))
 	}
 	if u.data.Stats.FireResist != 0 {
