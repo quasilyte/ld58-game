@@ -14,6 +14,7 @@ import (
 	"github.com/quasilyte/gmath"
 	"github.com/quasilyte/gscene"
 	"github.com/quasilyte/gslices"
+	"github.com/quasilyte/ld58-game/src/assets"
 	"github.com/quasilyte/ld58-game/src/controls"
 	"github.com/quasilyte/ld58-game/src/dat"
 	"github.com/quasilyte/ld58-game/src/game"
@@ -100,14 +101,69 @@ func (c *RosterController) initUI() {
 		anchor := widget.NewContainer(
 			widget.ContainerOpts.Layout(widget.NewAnchorLayout()),
 		)
+		cols := game.G.UI.NewHRowGridContainer(gui.HRowGridContainerConfig{
+			Columns:    2,
+			ColSpacing: 8,
+		})
 		b := game.G.UI.NewIconButton(gui.IconButtonConfig{
 			Icon:      c.scaledPreview,
 			MinWidth:  90,
 			MinHeight: 90,
 		})
+		cols.AddChild(b.Root)
 		// c.setPreviewImage(assets.ImageUnitElfScout)
 		b.Button.GetWidget().Disabled = true
-		anchor.AddChild(b.Root)
+		{
+			info := game.G.UI.NewButton(gui.ButtonConfig{
+				Text: "Book\nOf\nRituals",
+				Font: assets.FontTiny,
+				Tooltip: func() gui.AnyWidget {
+					rows := game.G.UI.NewTextGridRows(0)
+					rows.AddChild(game.G.UI.NewText(gui.TextConfig{
+						Text: "How to summon a minion",
+						Font: assets.Font1,
+					}))
+					rows.AddChild(game.G.UI.NewText(gui.TextConfig{Text: "\n"}))
+
+					for _, a := range dat.UnitArchetypeList {
+						if a.Name == "" {
+							continue
+						}
+						s := fmt.Sprintf("%s %s\n", a.Name, a.Recipe.Signature())
+						rows.AddChild(game.G.UI.NewText(gui.TextConfig{
+							Text:      s,
+							Font:      assets.FontTiny,
+							AlignLeft: true,
+						}))
+					}
+
+					rows.AddChild(game.G.UI.NewText(gui.TextConfig{Text: "\n"}))
+					{
+						s := strings.Join([]string{
+							"[color=#0c61b7]● Water[/color]",
+							"[color=#a10e02]● Fire[/color]",
+							"[color=#747919]● Air[/color]",
+							"[color=#9e65d2]● Death[/color]",
+							"[color=#458190]● Life[/color]",
+						}, " ")
+						rows.AddChild(game.G.UI.NewText(gui.TextConfig{
+							Text:  s,
+							Color: styles.ImportantTextColor.Color(),
+						}))
+					}
+
+					rows.AddChild(game.G.UI.NewText(gui.TextConfig{Text: "\n"}))
+					rows.AddChild(game.G.UI.NewText(gui.TextConfig{
+						Text:  "Some servitors have more than one recipe...",
+						Color: styles.ImportantTextColor.Color(),
+					}))
+
+					return rows
+				},
+			})
+			cols.AddChild(info)
+		}
+		anchor.AddChild(cols)
 		rightRows.AddChild(anchor)
 	}
 

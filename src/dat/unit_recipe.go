@@ -108,6 +108,19 @@ func init() {
 		}
 	}
 	UnitArchetypeList = append(UnitArchetypeList, extraRecipes...)
+
+	gslices.SortFunc(UnitArchetypeList, func(x, y *UnitArchetype) bool {
+		if len(x.Recipe.Elements) != len(y.Recipe.Elements) {
+			return len(x.Recipe.Elements) < len(y.Recipe.Elements)
+		}
+		for i, xx := range x.Recipe.Elements {
+			yy := y.Recipe.Elements[i]
+			if xx != yy {
+				return xx < yy
+			}
+		}
+		return x.Grade < y.Grade
+	})
 }
 
 var UnitArchetypeList = []*UnitArchetype{
