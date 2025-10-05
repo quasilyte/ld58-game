@@ -166,7 +166,7 @@ func (c *Controller) initUI() {
 		b := game.G.UI.NewIconButton(gui.IconButtonConfig{
 			Icon: game.G.Loader.LoadImage(assets.ImageActionWait).Data,
 			Tooltip: game.G.UI.SimpleTooltip(strings.Join([]string{
-				"Wait action [ENTER]",
+				"Wait action [ENTER] or [SPACE]",
 				"",
 				"Allows partial turns and can be used",
 				"when there are no valid attack target.",

@@ -33,7 +33,7 @@ func DefaultKeymap() input.Keymap {
 		ActionClick:      {input.KeyMouseLeft, input.KeyGamepadA},
 		ActionRightClick: {input.KeyMouseRight, input.KeyGamepadB},
 
-		ActionConfirm: {input.KeyEnter},
+		ActionConfirm: {input.KeyEnter, input.KeySpace},
 		ActionRestart: {input.KeyR},
 
 		ActionSkipLevel: {input.KeyWithModifier(input.KeyQ, input.ModControl)},

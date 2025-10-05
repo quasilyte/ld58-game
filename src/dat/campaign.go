@@ -48,6 +48,8 @@ var MissionList = []*Mission{
 		IntermissionText: strings.Join([]string{
 			"Summon your first minion.",
 			"You can mix more than one ingredient.",
+			"",
+			"Hover a book on the right if confused.",
 		}, "\n"),
 		Combat: nil,
 		PostHook: func(c *Campaign) {
@@ -68,8 +70,9 @@ var MissionList = []*Mission{
 	{
 		IntermissionTitle: "Commanding an Army",
 		IntermissionText: strings.Join([]string{
-			"I cloned your servitor.",
-			"Use this army to destroy my enemies.",
+			"You can change the selected unit by clicking.",
+			"",
+			"You can not change the unit after any actions are done.",
 		}, "\n"),
 		SkipRoster: true,
 		Reset: func(c *Campaign) {
@@ -251,7 +254,7 @@ var MissionList = []*Mission{
 	{
 		IntermissionTitle: "Siege",
 		IntermissionText: strings.Join([]string{
-			"TODO",
+			"Can you flip the scenario?",
 		}, "\n"),
 		PostHook: func(c *Campaign) {
 			c.RunesUnlocked = 5
@@ -288,7 +291,8 @@ var MissionList = []*Mission{
 	{
 		IntermissionTitle: "Grim Valley",
 		IntermissionText: strings.Join([]string{
-			"TODO",
+			"This is a narrow passage.",
+			"Hordes of undead infest it.",
 		}, "\n"),
 		PostHook: func(c *Campaign) {
 		},
@@ -302,9 +306,9 @@ var MissionList = []*Mission{
 			},
 			Spawnable: map[int][]string{
 				5:  {"Skeleton"},
-				6:  {"Dark Slime"},
+				6:  {"Reaper"},
 				7:  {"Skeleton"},
-				8:  {"Dark Slime"},
+				8:  {"Reaper"},
 				20: {"Lich", "Lich", "Skeleton", "Skeleton", "Skeleton"},
 			},
 			Map: parseMap([]string{
@@ -314,6 +318,81 @@ var MissionList = []*Mission{
 				". . . . . . . .",
 				". . . M . M M .",
 				". M M M M M M .",
+			}),
+		},
+	},
+
+	{
+		IntermissionTitle: "Victory!",
+		IntermissionText: strings.Join([]string{
+			"Thank you for playing my game.",
+		}, "\n"),
+		PostHook: func(c *Campaign) {
+		},
+		Combat: &CombatTemplate{
+			Enemies: []string{
+				"Water Elemental",
+				"Water Elemental",
+				"Ice Stalker",
+				"Ice Stalker",
+				"Bishop",
+				"Bishop",
+			},
+			Spawnable: map[int][]string{
+				5:  {"Ice Stalker", "Ice Stalker", "Ice Stalker"},
+				15: {"Fire Spirit", "Fire Spirit", "Fire Spirit", "Fire Spirit", "Fire Spirit"},
+				20: {"Flamethrower", "Flamethrower", "Flamethrower"},
+				30: {"Wisp", "Wisp", "Eldenwisp", "Eldenwisp", "Eldenwisp", "Eldenwisp"},
+				35: {"Sorceress", "Sorceress", "Sorceress", "Sorceress"},
+				50: {"Dark Elf Fighter", "Dark Elf Fighter", "Dark Elf Fighter", "Dark Elf Fighter"},
+				60: {"Dark Elf Assassin", "Dark Elf Assassin"},
+				65: {"Dark Elf Assassin", "Dark Elf Assassin"},
+			},
+			Map: parseMap([]string{
+				"F . M M . . M M",
+				"F . F M . . . .",
+				"F . . . . . F F",
+				". M M . . . F F",
+				". M M F . . . .",
+				". M F F F . . .",
+			}),
+		},
+	},
+
+	{
+		IntermissionTitle: "Victory!",
+		IntermissionText: strings.Join([]string{
+			"Thank you for playing my game.",
+		}, "\n"),
+		PostHook: func(c *Campaign) {
+		},
+		Combat: &CombatTemplate{
+			Enemies: []string{
+				"Water Elemental",
+				"Water Elemental",
+				"Ice Stalker",
+				"Ice Stalker",
+				"Bishop",
+				"Bishop",
+			},
+			Spawnable: map[int][]string{
+				5:  {"Ice Stalker", "Ice Stalker", "Ice Stalker"},
+				15: {"Fire Spirit", "Fire Spirit", "Fire Spirit", "Fire Spirit", "Fire Spirit"},
+				20: {"Flamethrower", "Flamethrower", "Flamethrower"},
+				30: {"Wisp", "Wisp", "Eldenwisp", "Eldenwisp", "Eldenwisp", "Eldenwisp"},
+				35: {"Sorceress", "Sorceress", "Sorceress", "Sorceress"},
+				50: {"Dark Elf Fighter", "Dark Elf Fighter", "Dark Elf Fighter", "Dark Elf Fighter"},
+				60: {"Dark Elf Assassin", "Dark Elf Assassin"},
+				65: {"Dark Elf Assassin", "Dark Elf Assassin"},
+			},
+			Map: parseMap([]string{
+				"F . M M . . M M M",
+				"F . F M . . . . .",
+				"F . . . . . F F F",
+				". M M . . . F F .",
+				". M M F . . . . .",
+				". M F F F . . . .",
+				". M F . F . . . M",
 			}),
 		},
 	},
